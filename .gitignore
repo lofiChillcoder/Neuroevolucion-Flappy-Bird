@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Ignore Visual Studio Code settings
+.vscode/
+Thumbs.db
+desktop.ini
+~$*.docx
+*.mp4
+*.mov
