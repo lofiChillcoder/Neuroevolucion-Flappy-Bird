@@ -426,15 +426,15 @@ class TestAlgoritmoGenetico(unittest.TestCase):
 
         self.assertEqual(
             len(resultados["historial"]["mejor_aptitud"]),
-            30
+            31
         )
         self.assertEqual(
             len(resultados["historial"]["aptitud_promedio"]),
-            30
+            31
         )
         self.assertEqual(
             len(resultados["historial"]["mejor_historica"]),
-            30
+            31
         )
 
     def test_ejecutar_devuelve_resultados_completos(self):

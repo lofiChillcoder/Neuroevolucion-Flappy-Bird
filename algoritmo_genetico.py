@@ -176,7 +176,7 @@ class AlgoritmoGenetico:
         self.evaluar_poblacion()
         self.registrar_generacion()
 
-        for _ in range(1, numero_generaciones):
+        for _ in range(numero_generaciones):
             self.crear_nueva_generacion()
             self.evaluar_poblacion()
             self.registrar_generacion()

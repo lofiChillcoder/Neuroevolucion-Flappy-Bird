@@ -1,0 +1,10 @@
+RESUMEN DEL ENTRENAMIENTO
+=========================
+
+Generaciones: 30
+Tamaño de población: 30
+Semillas de entrenamiento: (101, 202, 303)
+Semilla aleatoria: 42
+
+Mejor aptitud obtenida: 12900.00
+Tiempo de ejecución: 29.18 segundos

@@ -70,3 +70,30 @@ def guardar_resumen(resultado):
         archivo.write(
             f"Tiempo de ejecución: {resultado['tiempo_ejecucion']:.2f} segundos\n"
         )
+
+
+def main():
+    algoritmo = AlgoritmoGenetico(
+        tamano_poblacion=30,
+        semillas=SEMILLAS_ENTRENAMIENTO,
+        semilla_aleatoria=SEMILLA_ALEATORIA
+    )
+
+    print("Iniciando entrenamiento del algoritmo genetico...")
+
+    resultado = algoritmo.ejecutar(NUMERO_GENERACIONES)
+
+    guardar_historial_csv(resultado["historial"])
+    guardar_mejor_solucion(resultado)
+    guardar_resumen(resultado)
+
+    print("\nEntrenamiento finalizado.")
+    print(f"Generaciones evolutivas: {NUMERO_GENERACIONES}")
+    print(f"Registros: {len(resultado['historial']['mejor_aptitud'])}")
+    print(f"Mejor aptitud: {resultado['mejor_aptitud']:.2f}")
+    print(f"Tiempo de ejecucion: {resultado['tiempo_ejecucion']:.2f} segundos")
+    print(f"Resultados guardados en: {DIRECTORIO_RESULTADOS}")
+
+
+if __name__ == "__main__":
+    main()
