@@ -319,5 +319,6 @@ La atribución correspondiente se encuentra en `recursos/ATRIBUCION.md`. La lice
 
 ## Autores
 
-Proyecto académico desarrollado como parte de la actividad de Neuroevolución.
+- Nicole Stella Armas Mendoza
+- Angel de Jesús Rodríguez Espinosa
 
