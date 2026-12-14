@@ -165,23 +165,51 @@ class AlgoritmoGenetico:
         self.poblacion = nueva_poblacion
         self.aptitudes = []
 
-    def ejecutar(self, numero_generaciones=30):
+
+    def ejecutar(self, numero_generaciones=30, al_finalizar_generacion=None):
         if numero_generaciones < 30:
             raise ValueError(
                 "Se necesitan al menos 30 generaciones."
             )
 
         tiempo_inicio = perf_counter()
+        tiempo_visualizacion = 0.0
 
         self.evaluar_poblacion()
         self.registrar_generacion()
 
-        for _ in range(numero_generaciones):
+        if al_finalizar_generacion is not None:
+            inicio_visualizacion = perf_counter()
+
+            al_finalizar_generacion(
+                0,
+                self.mejor_solucion.copy(),
+                self.mejor_aptitud,
+                float(np.mean(self.aptitudes)),
+                self.mejor_aptitud
+            )
+
+            tiempo_visualizacion += perf_counter() - inicio_visualizacion
+
+        for generacion in range(1, numero_generaciones + 1):
             self.crear_nueva_generacion()
             self.evaluar_poblacion()
             self.registrar_generacion()
 
-        tiempo_total = perf_counter() - tiempo_inicio
+            if al_finalizar_generacion is not None:
+                inicio_visualizacion = perf_counter()
+
+                al_finalizar_generacion(
+                    generacion,
+                    self.mejor_solucion.copy(),
+                    self.mejor_aptitud,
+                    float(np.mean(self.aptitudes)),
+                    self.mejor_aptitud
+                )
+
+                tiempo_visualizacion += perf_counter() - inicio_visualizacion
+
+        tiempo_total = perf_counter() - tiempo_inicio - tiempo_visualizacion
 
         return {
             "mejor_solucion": self.mejor_solucion.copy(),
@@ -189,5 +217,6 @@ class AlgoritmoGenetico:
             "historial": self.historial,
             "tiempo_ejecucion": tiempo_total
         }
+
 
 

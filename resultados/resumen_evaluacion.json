@@ -1,0 +1,16 @@
+{
+    "aleatoria": {
+        "aptitud_promedio": 37.0,
+        "fotogramas_promedio": 37.0,
+        "tuberias_promedio": 0.0,
+        "aptitud_minima": 37,
+        "aptitud_maxima": 37
+    },
+    "optimizada": {
+        "aptitud_promedio": 12900.0,
+        "fotogramas_promedio": 5000.0,
+        "tuberias_promedio": 79.0,
+        "aptitud_minima": 12900,
+        "aptitud_maxima": 12900
+    }
+}
